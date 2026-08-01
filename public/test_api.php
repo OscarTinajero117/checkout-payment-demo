@@ -7,6 +7,9 @@ $dotenv->load();
 
 use MercadoPago\MercadoPagoConfig;
 MercadoPagoConfig::setAccessToken($_ENV['MP_ACCESS_TOKEN']);
+if (isset($_ENV['MP_INTEGRATOR_ID'])) {
+    MercadoPagoConfig::setIntegratorId($_ENV['MP_INTEGRATOR_ID']);
+}
 
 $client = new \MercadoPago\Client\Preference\PreferenceClient();
 try {

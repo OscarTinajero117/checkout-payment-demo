@@ -50,16 +50,16 @@
                 
                 <div class="product-item d-flex flex-column flex-sm-row align-items-center gap-4 mb-4">
                   <div class="flex-shrink-0 text-center">
-                    <img class="img-fluid rounded-3 bg-light p-3 shadow-sm" alt="Libro" src="img/product.png" style="width: 120px; height: 140px; object-fit: contain;" />
+                    <img class="img-fluid rounded-3 bg-light p-2 shadow-sm" alt="Dispositivo Móvil" src="https://dummyimage.com/600x400/009ee3/ffffff&text=Dispositivo+Movil" style="width: 140px; height: 120px; object-fit: contain;" />
                   </div>
                   <div class="flex-grow-1 product-detail text-center text-sm-start">
-                    <h5 class="fw-bold mb-1 text-dark fs-4" id="product-description">Some book</h5>
-                    <p class="text-muted mb-3">Autor: Dale Carnegie <br> Páginas: 336</p>
-                    <h5 class="fw-bold text-primary fs-3 mb-0">$<span id="unit-price">10</span></h5>
+                    <h5 class="fw-bold mb-1 text-dark fs-4" id="product-description">Punto de Venta Móvil</h5>
+                    <p class="text-muted mb-3">Dispositivo de tienda móvil de comercio electrónico</p>
+                    <h5 class="fw-bold text-primary fs-3 mb-0">$<span id="unit-price">150</span></h5>
                   </div>
                   <div class="flex-shrink-0 quantity-control text-center text-sm-end d-flex flex-column align-items-center align-items-sm-end">
                     <label for="quantity" class="form-label text-muted fw-semibold">Cantidad</label>
-                    <input type="number" id="quantity" value="1" min="1" class="form-control text-center fw-bold shadow-sm fs-5" style="width: 90px;" />
+                    <input type="number" id="quantity" value="1" min="1" class="form-control text-center fw-bold shadow-sm fs-5" style="width: 90px;" readonly />
                   </div>
                 </div>
                 
@@ -71,7 +71,7 @@
                 
                 <div class="d-flex justify-content-between mb-3 fs-5">
                   <span class="text-muted">Subtotal</span>
-                  <span class="fw-bold" id="cart-total">$10</span>
+                  <span class="fw-bold" id="cart-total">$150</span>
                 </div>
                 
                 <hr class="my-4">
@@ -101,13 +101,13 @@
             <div class="products bg-primary bg-opacity-10 p-4 border-bottom border-primary border-opacity-25">
               <h5 class="fw-bold mb-3 text-primary">Detalle de orden</h5>
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <p class="mb-0 fw-medium fs-5">Libro x <span id="summary-quantity">1</span></p>
-                <span class="fw-bold fs-5" id="summary-price">$10</span>
+                <p class="mb-0 fw-medium fs-5">Punto de Venta Móvil x <span id="summary-quantity">1</span></p>
+                <span class="fw-bold fs-5" id="summary-price">$150</span>
               </div>
               <hr class="border-primary border-opacity-25 my-3">
               <div class="d-flex justify-content-between align-items-center">
                 <span class="fw-bold fs-4">Total</span>
-                <span class="fw-bold fs-4 text-primary" id="summary-total">$10</span>
+                <span class="fw-bold fs-4 text-primary" id="summary-total">$150</span>
               </div>
             </div>
             
