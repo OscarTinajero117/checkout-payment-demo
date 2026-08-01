@@ -13,6 +13,9 @@ const summaryQuantity = document.getElementById("summary-quantity");
 const summaryTotal = document.getElementById("summary-total");
 const unitPriceElement = document.getElementById("unit-price");
 const productDescription = document.getElementById("product-description");
+const productDetails = document.getElementById("product-details");
+const productImage = document.getElementById("product-image");
+const productId = document.getElementById("product-id");
 const shoppingCartSection = document.getElementById("shopping-cart-section");
 const paymentSection = document.getElementById("payment-section");
 
@@ -23,8 +26,11 @@ checkoutBtn.addEventListener("click", function () {
   checkoutBtn.innerText = "Cargando...";
 
   const orderData = {
+    id: productId.value,
+    title: productDescription.innerText,
+    description: productDetails.innerText,
+    picture_url: productImage.src,
     quantity: quantityInput.value,
-    description: productDescription.innerText,
     price: unitPriceElement.innerText,
   };
 

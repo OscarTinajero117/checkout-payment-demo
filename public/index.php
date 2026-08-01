@@ -10,6 +10,9 @@ $dotenv->load();
 use MercadoPago\MercadoPagoConfig;
 // Agrega credenciales desde .env
 MercadoPagoConfig::setAccessToken($_ENV['MP_ACCESS_TOKEN']);
+if (isset($_ENV['MP_INTEGRATOR_ID'])) {
+    MercadoPagoConfig::setIntegratorId($_ENV['MP_INTEGRATOR_ID']);
+}
 
 $path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 
@@ -37,8 +40,10 @@ switch($path){
             $preference_data = [
                 "items" => [
                     [
-                        "id" => "item-ID-1234",
-                        "title" => $data->description,
+                        "id" => $data->id,
+                        "title" => $data->title,
+                        "description" => $data->description,
+                        "picture_url" => $data->picture_url,
                         "quantity" => (int)$data->quantity,
                         "unit_price" => (float)$data->price
                     ]
@@ -47,14 +52,20 @@ switch($path){
                     "success" => $base_url . "/feedback",
                     "failure" => $base_url . "/feedback", 
                     "pending" => $base_url . "/feedback"
+                ],
+                "payment_methods" => [
+                    "excluded_payment_methods" => [
+                        [
+                            "id" => "visa"
+                        ]
+                    ],
+                    "installments" => 6
                 ]
             ];
 
-            // Mercado Pago's API rejects 'localhost' as a valid URL for auto_return.
-            // We only add it if we are on a real domain or using ngrok.
-            if (!str_contains($host, 'localhost') && !str_contains($host, '127.0.0.1')) {
-                $preference_data["auto_return"] = "approved";
-            }
+            // Configurar auto_return (Para que esto no dé error en MercadoPago, el host NO debe ser localhost,
+            // se recomienda usar ngrok o un dominio público como se indica en la documentación oficial).
+            $preference_data["auto_return"] = "approved";
 
             $preference = $client->create($preference_data);
 

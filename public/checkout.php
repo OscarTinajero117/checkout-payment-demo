@@ -49,12 +49,13 @@
                 <hr class="my-4">
                 
                 <div class="product-item d-flex flex-column flex-sm-row align-items-center gap-4 mb-4">
+                  <input type="hidden" id="product-id" value="1234" />
                   <div class="flex-shrink-0 text-center">
-                    <img class="img-fluid rounded-3 bg-light p-2 shadow-sm" alt="Dispositivo Móvil" src="https://dummyimage.com/600x400/009ee3/ffffff&text=Dispositivo+Movil" style="width: 140px; height: 120px; object-fit: contain;" />
+                    <img id="product-image" class="img-fluid rounded-3 bg-light p-2 shadow-sm" alt="Dispositivo Móvil" src="https://dummyimage.com/600x400/009ee3/ffffff&text=Dispositivo+Movil" style="width: 140px; height: 120px; object-fit: contain;" />
                   </div>
                   <div class="flex-grow-1 product-detail text-center text-sm-start">
                     <h5 class="fw-bold mb-1 text-dark fs-4" id="product-description">Punto de Venta Móvil</h5>
-                    <p class="text-muted mb-3">Dispositivo de tienda móvil de comercio electrónico</p>
+                    <p id="product-details" class="text-muted mb-3">Dispositivo de tienda móvil de comercio electrónico</p>
                     <h5 class="fw-bold text-primary fs-3 mb-0">$<span id="unit-price">150</span></h5>
                   </div>
                   <div class="flex-shrink-0 quantity-control text-center text-sm-end d-flex flex-column align-items-center align-items-sm-end">
